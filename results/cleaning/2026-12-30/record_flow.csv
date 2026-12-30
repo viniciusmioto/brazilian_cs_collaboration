@@ -1,0 +1,5 @@
+step,before,removed,after
+R1. Same OpenAlex ID,86258,0,86258
+R2. Same DOI,86258,0,86258
+R3. Second record of the same paper,86258,1399,84859
+R4. Not a research paper,84859,110,84749

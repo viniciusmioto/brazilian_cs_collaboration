@@ -1,0 +1,201 @@
+{
+  "collection_id": "2026-12-30",
+  "name": "country_summaries",
+  "source": "https://api.openalex.org",
+  "first_response_at": "2026-12-30T07:25:49+00:00",
+  "last_response_at": "2026-12-30T07:26:09+00:00",
+  "manifest_written_at": "2026-12-30T07:26:09+00:00",
+  "population_filter": "type:article|conference-paper,primary_topic.field.id:17,publication_year:2015-2026",
+  "settings": {
+    "collection_id": "2026-12-30",
+    "population": {
+      "field_id": 17,
+      "first_year": 2015,
+      "last_year": 2026,
+      "types": [
+        "article",
+        "conference-paper"
+      ],
+      "corpus": "core"
+    },
+    "country_of_study": "BR",
+    "country_comparison": {
+      "detailed_countries": 15
+    },
+    "api": {
+      "base_url": "https://api.openalex.org",
+      "records_per_page": 100,
+      "groups_per_page": 200,
+      "parallel_requests": 5,
+      "timeout_seconds": 90,
+      "max_attempts": 10
+    },
+    "trial": {
+      "year": 2015,
+      "subfield_id": 1711
+    }
+  },
+  "environment": {
+    "python": "3.12.4",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0",
+    "requests": "2.34.2"
+  },
+  "git": {
+    "commit": "d399217a095009f0ce809b879f32472038cfa8aa",
+    "uncommitted_changes": true
+  },
+  "code_sha256": {
+    "src/extract/01_collect_country_summaries.py": "f813113b3509483396abd79e8b5d050dbc02ec0bf83987506aa92a0351581810",
+    "config/study.yaml": "66a4097bb8d79314e2047eba373794881d047b2407c98c64f5f98ba0c1a16ce4",
+    "src/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/common/checks.py": "dc20e7b1bd86f6f3df986447a00d55cd1a9b2bbc2bf2acbf912ce2ba7ed5d65c",
+    "src/common/collection.py": "f309bde323fab08888220e7deca8cfd87b91ac4f9e43497784735968abe11ed1",
+    "src/common/openalex.py": "5ad23d75e213fe8ef99b7d48266ce63ea1b0c222ff051205ffb674765b96e64e",
+    "src/common/settings.py": "1e967a09427002739c9f7cc39dde9c666c8ddacaf6decac71d8ed94e8dd29882"
+  },
+  "raw_files": {
+    "citations_grouped.jsonl.gz": {
+      "responses": 2,
+      "bytes": 6371,
+      "sha256": "3abc345de09c4f35a0e19c905e33b6f1b83c8149468ffdcd18a808ae20215f8d"
+    },
+    "countries_end.jsonl.gz": {
+      "responses": 2,
+      "bytes": 3761,
+      "sha256": "4e35d40e049caa4de6e3d1b814ba42821d5e7611e7b9fa15811d75376945ea5b"
+    },
+    "countries_per_work_by_country.jsonl.gz": {
+      "responses": 16,
+      "bytes": 3224,
+      "sha256": "3c8386d1c1c57fd2a6b509a1b2244743b467211ea658da46268f0d62b31736cf"
+    },
+    "countries_start.jsonl.gz": {
+      "responses": 2,
+      "bytes": 3769,
+      "sha256": "8c759681f2366864ef46eaee7bfcc53c58257f3d57bfcc8c762262a7005b2629"
+    },
+    "country_unknown.jsonl.gz": {
+      "responses": 1,
+      "bytes": 3394,
+      "sha256": "57d2c6c223f8c7e4a736c14f0b5ce1248e82840282ed63dafe3f6affc276ec2c"
+    },
+    "fwci_by_country_year.jsonl.gz": {
+      "responses": 16,
+      "bytes": 4849,
+      "sha256": "569227d37ea425a676a7e35d9be72f472307e8dd9992e0abd48bd24ee43803f3"
+    },
+    "languages_by_country.jsonl.gz": {
+      "responses": 16,
+      "bytes": 4920,
+      "sha256": "6950de94853232d3d99262cc6f904f037f1d536ae134a21d7001b2d4e350768c"
+    },
+    "subfields_by_country_year.jsonl.gz": {
+      "responses": 192,
+      "bytes": 25346,
+      "sha256": "dfbae184329fec2b196c586cda1475d0697bad58a81aee2d786e833f82eb1f0e"
+    },
+    "totals_by_country.jsonl.gz": {
+      "responses": 227,
+      "bytes": 11783,
+      "sha256": "fa32bd3dc3270fcf4e5b65e8f609d25b3358170ef7fe11e2bea6c1b034c4a6cc"
+    },
+    "types_by_country.jsonl.gz": {
+      "responses": 16,
+      "bytes": 4332,
+      "sha256": "1b49fe877c9e142edc6ee51e78642a1e8c359c28f745cfb53370442cba9f13ef"
+    }
+  },
+  "checks": [
+    {
+      "description": "Countries with a direct total",
+      "expected": "226",
+      "found": "226",
+      "passed": true
+    },
+    {
+      "description": "Countries with zero publications",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Country-year combinations in the subfield table",
+      "expected": "192",
+      "found": "192",
+      "passed": true
+    },
+    {
+      "description": "Subfields found (all belong to Computer Science, 17xx)",
+      "expected": "11",
+      "found": "11",
+      "passed": true
+    },
+    {
+      "description": "Publication types found",
+      "expected": "['article', 'conference-paper']",
+      "found": "['article', 'conference-paper']",
+      "passed": true
+    },
+    {
+      "description": "Duplicated rows (same keys twice)",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where the grouped count differs from the direct count",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where the grouped citations differ from the direct sum",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where country_year_subfield does not add up to the total",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where country_year_type does not add up to the total",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where country_language does not add up to the total",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where country_countries_per_work does not add up to the total",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where country_year_fwci does not add up to the total",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries where citations by subfield do not add up to the total",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries whose count changed between the first and last request",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    }
+  ]
+}

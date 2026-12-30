@@ -1,0 +1,42 @@
+# Every choice that defines the study population lives here, and only here.
+# All scripts read this file, so the country comparison and the Brazilian
+# dataset always use the same definition of "computer science publication".
+
+# Names the folder that holds one snapshot of OpenAlex. Change it to collect a
+# new snapshot; a finished collection is never overwritten.
+collection_id: "2026-12-30"
+
+population:
+  # OpenAlex field 17 = Computer Science, taken from each work's primary topic.
+  field_id: 17
+  first_year: 2015
+  # 2025 and 2026 are included, but they are recent: OpenAlex is still adding
+  # their papers, and those papers have had little time to be cited.
+  last_year: 2026
+  # OpenAlex moved conference papers out of "article" into their own type, so
+  # both are needed to cover journals and conferences.
+  types: ["article", "conference-paper"]
+  # "core" is the curated catalogue. It leaves out the low-quality expansion
+  # records. Retracted and withdrawn works are left out by the API's default.
+  corpus: "core"
+
+# A work belongs to a country when at least one author has an affiliation there.
+country_of_study: "BR"
+
+country_comparison:
+  # Countries with the most publications that get the detailed breakdowns
+  # (year, subfield, type, language, international co-authorship, FWCI).
+  detailed_countries: 15
+
+api:
+  base_url: "https://api.openalex.org"
+  records_per_page: 100   # documented maximum for lists
+  groups_per_page: 200    # documented maximum for group_by
+  parallel_requests: 5
+  timeout_seconds: 90
+  max_attempts: 10        # waits up to about 8 minutes in total
+
+# A small, quick sample used to test a script before the full collection.
+trial:
+  year: 2015
+  subfield_id: 1711       # Signal Processing

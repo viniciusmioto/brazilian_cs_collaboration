@@ -1,0 +1,18 @@
+measure,count
+Collected records,86258
+Records with a repeated complete record (all fields),0
+Distinct values of complete record (all fields) that repeat,0
+Records with a repeated ID,0
+Distinct values of ID that repeat,0
+Records without a DOI (not compared by DOI),7644
+Records with a repeated DOI,0
+Distinct values of DOI that repeat,0
+Records with a repeated ID and DOI pair,0
+Distinct values of ID and DOI pair that repeat,0
+Records with a repeated title,4068
+Distinct values of title that repeat,2013
+"Second records of the same paper, removed",1399
+- one record has no DOI,1308
+- same venue and year,50
+- copy in a repository,41
+- removed records that had no DOI,1306

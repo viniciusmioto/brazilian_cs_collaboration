@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data: too large for git. Manifests (hashes, counts, queries) are tracked.
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+.idea/*

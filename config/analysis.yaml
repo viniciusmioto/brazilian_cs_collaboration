@@ -1,0 +1,22 @@
+# Choices shared by the analyses. The plan of each research question explains them.
+
+# Recent papers have had little time to be cited: 82% of those from 2026 have no
+# citations. Citation results stop here; collaboration rates use every year.
+citations_last_year: 2024
+
+bootstrap:
+  repetitions: 1000
+  seed: 2026
+
+# Partner countries shown one by one, from the most frequent.
+partners_shown: 10
+
+# Upper limits of the team-size groups: 1, 2, 3, 4-5, 6-10, 11 or more authors.
+team_size_limits: [1, 2, 3, 5, 10]
+
+# Countries whose subfield profile is compared with Brazil's.
+profile_countries: [BR, CN, US, IN]
+
+# Former ties: years searched for an earlier Brazilian affiliation. With the same
+# number of years for every paper, the years of the study can be compared.
+former_ties_look_back: 5

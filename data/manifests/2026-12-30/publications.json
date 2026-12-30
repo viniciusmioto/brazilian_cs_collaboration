@@ -1,0 +1,257 @@
+{
+  "collection_id": "2026-12-30",
+  "name": "publications",
+  "source": "https://api.openalex.org",
+  "first_response_at": "2026-12-30T07:26:11+00:00",
+  "last_response_at": "2026-12-30T07:29:20+00:00",
+  "manifest_written_at": "2026-12-30T07:30:14+00:00",
+  "population_filter": "type:article|conference-paper,primary_topic.field.id:17,publication_year:2015-2026",
+  "settings": {
+    "collection_id": "2026-12-30",
+    "population": {
+      "field_id": 17,
+      "first_year": 2015,
+      "last_year": 2026,
+      "types": [
+        "article",
+        "conference-paper"
+      ],
+      "corpus": "core"
+    },
+    "country_of_study": "BR",
+    "country_comparison": {
+      "detailed_countries": 15
+    },
+    "api": {
+      "base_url": "https://api.openalex.org",
+      "records_per_page": 100,
+      "groups_per_page": 200,
+      "parallel_requests": 5,
+      "timeout_seconds": 90,
+      "max_attempts": 10
+    },
+    "trial": {
+      "year": 2015,
+      "subfield_id": 1711
+    }
+  },
+  "environment": {
+    "python": "3.12.4",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0",
+    "requests": "2.34.2"
+  },
+  "git": {
+    "commit": "d399217a095009f0ce809b879f32472038cfa8aa",
+    "uncommitted_changes": true
+  },
+  "code_sha256": {
+    "src/extract/02_collect_publications.py": "e44f5d33f7bee4c0d3894f54d7903e80eb1cadb510888eea49ad25d37169f1aa",
+    "config/study.yaml": "66a4097bb8d79314e2047eba373794881d047b2407c98c64f5f98ba0c1a16ce4",
+    "src/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/common/checks.py": "dc20e7b1bd86f6f3df986447a00d55cd1a9b2bbc2bf2acbf912ce2ba7ed5d65c",
+    "src/common/collection.py": "f309bde323fab08888220e7deca8cfd87b91ac4f9e43497784735968abe11ed1",
+    "src/common/openalex.py": "5ad23d75e213fe8ef99b7d48266ce63ea1b0c222ff051205ffb674765b96e64e",
+    "src/common/settings.py": "1e967a09427002739c9f7cc39dde9c666c8ddacaf6decac71d8ed94e8dd29882"
+  },
+  "raw_files": {
+    "full_author_lists.jsonl.gz": {
+      "responses": 20,
+      "bytes": 1019868,
+      "sha256": "ee5da814c194451e04de81cda7da9093a98ab851c8a854533ae15adeb03952df"
+    },
+    "totals_end.jsonl.gz": {
+      "responses": 12,
+      "bytes": 1130,
+      "sha256": "dcc0a511bf18dea67cb6c1af5eb1cedf81a1e4658e6c76b8a5e008738227c9c6"
+    },
+    "works_2015.jsonl.gz": {
+      "responses": 57,
+      "bytes": 13230701,
+      "sha256": "5724444b655455c9aad241ce19d03af85e7747c1f0d33e5299fa1ac4e16e6a67"
+    },
+    "works_2016.jsonl.gz": {
+      "responses": 57,
+      "bytes": 13391737,
+      "sha256": "343cc8a2a2ec49e2b559514079c049e10c91a63b978cd4cf9ce0b281014e2db4"
+    },
+    "works_2017.jsonl.gz": {
+      "responses": 63,
+      "bytes": 14744720,
+      "sha256": "cb15288c2ba6347bcdf2589875e19e57c4d74c1be727b1bf31575d0982f688bd"
+    },
+    "works_2018.jsonl.gz": {
+      "responses": 71,
+      "bytes": 16998742,
+      "sha256": "fc1082355251a9b4a2307a7b6e8c42d60721a44173eb3302c6fe3d4fdd51861a"
+    },
+    "works_2019.jsonl.gz": {
+      "responses": 77,
+      "bytes": 18575772,
+      "sha256": "3106bb39090071f0a0a787cf42cc13185cab61b5eee2b8b8b32826e62317d244"
+    },
+    "works_2020.jsonl.gz": {
+      "responses": 73,
+      "bytes": 18382921,
+      "sha256": "c91525e904301a7165c8909ad2f4184b5262d72308ab49aa9a3644fe9d768315"
+    },
+    "works_2021.jsonl.gz": {
+      "responses": 69,
+      "bytes": 17994321,
+      "sha256": "eb678f635a9930d8b049315ae459b3c8e13256a964b0271bd900b5072d8f34d5"
+    },
+    "works_2022.jsonl.gz": {
+      "responses": 62,
+      "bytes": 15995319,
+      "sha256": "dc1e60261c18557f673407b41c2cdbbfe45aed0ea058b1a4a37ccd0b934dde24"
+    },
+    "works_2023.jsonl.gz": {
+      "responses": 68,
+      "bytes": 17456609,
+      "sha256": "ebb6517efcfdd003924987a0e935545ccdd66abb39f6479fb8802c7f117d421d"
+    },
+    "works_2024.jsonl.gz": {
+      "responses": 75,
+      "bytes": 18571872,
+      "sha256": "b508b70010dde803ac79dd7e06ce3c0150a93cf89939183f0be9b186f48b31e6"
+    },
+    "works_2025.jsonl.gz": {
+      "responses": 89,
+      "bytes": 23228934,
+      "sha256": "9a2fdcfeda12bfa4d28364d7a90f9fa83e19aca48b86e5d1dbe040423f715a7c"
+    },
+    "works_2026.jsonl.gz": {
+      "responses": 106,
+      "bytes": 29548722,
+      "sha256": "cb98a21090ce817ccc4eab3411a25f04edda31dbe7b0c6c4c73a0296157b78a0"
+    }
+  },
+  "checks": [
+    {
+      "description": "Works announced by OpenAlex",
+      "expected": "86,258",
+      "found": "86,258",
+      "passed": true
+    },
+    {
+      "description": "Distinct work IDs",
+      "expected": "86,258",
+      "found": "86,258",
+      "passed": true
+    },
+    {
+      "description": "Years whose count changed during the collection",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Citations, compared with a recount at the end (within 0.10%)",
+      "expected": "840,985",
+      "found": "840,985",
+      "passed": true
+    },
+    {
+      "description": "Works of another type",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works of another year",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works of another field",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works without an author in the country of study",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Retracted, withdrawn or expansion works",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Different record layouts",
+      "expected": "1",
+      "found": "1",
+      "passed": true
+    },
+    {
+      "description": "Works without authors",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works without FWCI",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works whose author list is still incomplete",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works whose authors' countries differ from the announced number",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Works, compared with script 01",
+      "expected": "86,258",
+      "found": "86,258",
+      "passed": true
+    },
+    {
+      "description": "Year and subfield counts that differ from script 01",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Citations, compared with script 01 (within 0.10%)",
+      "expected": "840,985",
+      "found": "840,985",
+      "passed": true
+    },
+    {
+      "description": "Year and type counts that differ from script 01",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Language counts that differ from script 01",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Countries-per-work counts that differ from script 01",
+      "expected": "none",
+      "found": "none",
+      "passed": true
+    },
+    {
+      "description": "Mean FWCI, compared with script 01 (within 0.10%)",
+      "expected": "0.7493",
+      "found": "0.7493",
+      "passed": true
+    }
+  ]
+}

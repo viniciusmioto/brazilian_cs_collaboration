@@ -1,0 +1,47 @@
+# The cleaning criteria. docs/data_cleaning.md explains each one.
+# Used only by src/transform/01_clean_publications.py. Every later script reads
+# its output, so all results share the same cleaning.
+
+same_publication:
+  # Two records with the same title are one publication when they also share
+  # authors. The value is the part of the author names (words) of the shorter
+  # author list that the other list contains. Word order is ignored, because
+  # some records write "Silva, Maria" and others "Maria Silva".
+  minimum_shared_names:
+    same_year: 0.5        # library copies often list only their own authors
+    one_year_apart: 0.8   # stricter: yearly events reuse titles
+  # Further apart than one year, records are always kept as different works.
+
+  # OpenAlex labels many proceedings as journals. A venue whose name has one of
+  # these words is a conference, whatever its label says.
+  conference_words:
+    [anais, proceedings, simposio, symposium, conference, conferencia, congresso, congress,
+     workshop, encontro, enancib, seminario, escola regional]
+  # Labelled as repositories, but they publish conference proceedings.
+  repositories_that_publish: ["DROPS (Schloss Dagstuhl"]
+
+# Records that are not research papers although OpenAlex types them as such.
+# Patterns are tested on the title in lower case, without accents or punctuation.
+not_research:
+  whole proceedings volume:
+    - "^proceedings\\b"
+    - "^anais (da|do|de)\\b"
+  editorial or front matter:
+    - "^(foreword|preface|prefacio|welcome)\\b"
+    - "^apresentacao( e organizacao)?$"
+    - "^apresentacao( do)? dossie\\b"
+    - "^(editor s note|foto da capa|capa introducao editorial)$"
+    - "^nota editorial\\b"
+    - "^(normas espanhol|daftar isi)$"   # author guidelines; table of contents
+    - "\\bspecial (section|issue)( guest)? editorial\\b"
+    - "^introduction to (the|this) special (issue|section)\\b"
+    - "^introduction to\\b.*\\bminitrack\\b"
+    - "^presentation of the special issue\\b"
+    - "\\bspecial issue preface$"
+    - "\\bmessage from the\\b.*\\b(chairs|editors)$"
+    - "\\b(from the guest editors?|guest editors? introduction)$"
+    - "^pacm\\w+ .*\\beditorial\\b"
+  review of a book, article or exhibition:
+    - "^resenha\\b"
+  correction:
+    - "^errata\\b"
