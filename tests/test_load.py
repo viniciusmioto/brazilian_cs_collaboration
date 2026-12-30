@@ -38,6 +38,13 @@ def summaries(tmp_path):
             "publications": [15, 7, 2, 1, 10],
         }
     ).to_parquet(tmp_path / "country_countries_per_work.parquet")
+    pd.DataFrame(
+        {
+            "country_code": ["WORLD", "BR", "BR", "FR"],
+            "language_code": ["en", "en", "pt", "en"],
+            "publications": [90, 6, 4, 19],
+        }
+    ).to_parquet(tmp_path / "country_language.parquet")
     return tmp_path
 
 
@@ -46,6 +53,7 @@ def test_ranking_values(summaries):
     assert list(table.index) == ["FR", "BR", "WORLD"]
     assert table.loc["BR", "ratio"] == 5
     assert table.loc["BR", "international"] == pytest.approx(30)
+    assert table.loc["BR", "english"] == pytest.approx(60)
     assert table.loc["BR", "fwci"] == pytest.approx(1.1)  # weighted by year, not (2 + 1) / 2
 
 

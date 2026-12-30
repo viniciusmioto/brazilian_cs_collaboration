@@ -1,0 +1,122 @@
+subfield,partner,papers,share_of_papers,affinity
+Artificial Intelligence,Artificial Intelligence,11858,0.8690362770245511,
+Artificial Intelligence,Information Systems,2680,0.19640894100403078,1.059231564838887
+Artificial Intelligence,Computer Vision and Pattern Recognition,2188,0.16035177720776841,1.4250350853226803
+Artificial Intelligence,Computer Networks and Communications,1283,0.09402711615976549,0.8508926931652426
+Artificial Intelligence,Computer Science Applications,764,0.05599120556980579,0.859254785633443
+Artificial Intelligence,Computational Theory and Mathematics,643,0.04712348845731037,1.0039896167090587
+Artificial Intelligence,Human-Computer Interaction,440,0.03224624404543789,0.7998538750340367
+Artificial Intelligence,Signal Processing,369,0.027042872847196777,0.7649982772447492
+Artificial Intelligence,Hardware and Architecture,361,0.026456577500916085,0.7271823796308275
+Artificial Intelligence,Computer Graphics and Computer-Aided Design,279,0.020447050201539026,1.204659413922892
+Artificial Intelligence,Software,264,0.019347746427262735,0.4872446907750386
+Computational Theory and Mathematics,Computational Theory and Mathematics,3176,0.8807542983915696,
+Computational Theory and Mathematics,Artificial Intelligence,710,0.19689406544647808,1.8543186082649634
+Computational Theory and Mathematics,Information Systems,212,0.058790904048807546,0.5129936217330158
+Computational Theory and Mathematics,Computer Networks and Communications,183,0.050748752079866885,0.7054125751931545
+Computational Theory and Mathematics,Computer Vision and Pattern Recognition,163,0.0452024403771492,0.5787731803375851
+Computational Theory and Mathematics,Software,136,0.03771491957848031,2.368258960505595
+Computational Theory and Mathematics,Hardware and Architecture,131,0.03632834165280089,1.7780271427000534
+Computational Theory and Mathematics,Computer Science Applications,58,0.01608430393788131,0.3760664378302067
+Computational Theory and Mathematics,Signal Processing,51,0.014143094841930116,0.8876747869181772
+Computational Theory and Mathematics,Computer Graphics and Computer-Aided Design,27,0.0074875207986688855,0.771918741844822
+Computational Theory and Mathematics,Human-Computer Interaction,19,0.005268996117581808,0.17684092283268713
+Computer Graphics and Computer-Aided Design,Computer Graphics and Computer-Aided Design,881,0.7215397215397216,
+Computer Graphics and Computer-Aided Design,Computer Vision and Pattern Recognition,313,0.25634725634725636,2.029411508269422
+Computer Graphics and Computer-Aided Design,Human-Computer Interaction,288,0.23587223587223588,5.245483066132198
+Computer Graphics and Computer-Aided Design,Artificial Intelligence,287,0.23505323505323505,0.9243732087750347
+Computer Graphics and Computer-Aided Design,Information Systems,211,0.17280917280917282,0.7041514179365016
+Computer Graphics and Computer-Aided Design,Computer Science Applications,63,0.051597051597051594,0.6065630720872407
+Computer Graphics and Computer-Aided Design,Computational Theory and Mathematics,46,0.03767403767403767,0.6178179721099173
+Computer Graphics and Computer-Aided Design,Computer Networks and Communications,31,0.025389025389025387,0.17611152915511954
+Computer Graphics and Computer-Aided Design,Hardware and Architecture,29,0.02375102375102375,0.424836671067102
+Computer Graphics and Computer-Aided Design,Software,16,0.013104013104013105,0.2429682659981432
+Computer Graphics and Computer-Aided Design,Signal Processing,13,0.010647010647010647,0.3035659069166101
+Computer Networks and Communications,Computer Networks and Communications,6433,0.8859661203690952,
+Computer Networks and Communications,Information Systems,1713,0.23591791764219805,1.6167654471642545
+Computer Networks and Communications,Artificial Intelligence,1082,0.14901528715053022,0.7880274650666762
+Computer Networks and Communications,Hardware and Architecture,625,0.0860762980305743,2.66399121532665
+Computer Networks and Communications,Computer Vision and Pattern Recognition,544,0.07492080980581187,0.6218827026162647
+Computer Networks and Communications,Software,247,0.034017352981682965,1.093095813188613
+Computer Networks and Communications,Signal Processing,221,0.030436578983611073,1.0255849355315036
+Computer Networks and Communications,Computational Theory and Mathematics,187,0.02575402837074783,0.5517405939816652
+Computer Networks and Communications,Computer Science Applications,162,0.022310976449524858,0.34114837199796066
+Computer Networks and Communications,Human-Computer Interaction,79,0.010880044071064592,0.28893048201899096
+Computer Networks and Communications,Computer Graphics and Computer-Aided Design,29,0.003993940228618648,0.23782530712296535
+Computer Science Applications,Computer Science Applications,3675,0.8159413854351687,
+Computer Science Applications,Information Systems,1279,0.2839698046181172,1.7774983916813967
+Computer Science Applications,Artificial Intelligence,1019,0.22624333925399645,1.1367378353878663
+Computer Science Applications,Human-Computer Interaction,370,0.08214920071047957,2.173159381399816
+Computer Science Applications,Computer Vision and Pattern Recognition,288,0.06394316163410302,0.451041930053023
+Computer Science Applications,Computer Networks and Communications,254,0.0563943161634103,0.4294686544569611
+Computer Science Applications,Software,185,0.041074600355239785,1.085956482618183
+Computer Science Applications,Hardware and Architecture,112,0.02486678507992895,0.5542515246904332
+Computer Science Applications,Computational Theory and Mathematics,101,0.022424511545293072,0.3857870117740432
+Computer Science Applications,Computer Graphics and Computer-Aided Design,59,0.013099467140319716,0.7434537461878848
+Computer Science Applications,Signal Processing,38,0.008436944937833037,0.23573746690579897
+Computer Vision and Pattern Recognition,Computer Vision and Pattern Recognition,6942,0.8503184713375797,
+Computer Vision and Pattern Recognition,Artificial Intelligence,2264,0.2773150416462518,1.5723009337151248
+Computer Vision and Pattern Recognition,Information Systems,793,0.09713375796178345,0.5227290025682899
+Computer Vision and Pattern Recognition,Computer Networks and Communications,776,0.0950514453699167,0.9021269912286826
+Computer Vision and Pattern Recognition,Human-Computer Interaction,494,0.06050955414012739,1.7045238136658747
+Computer Vision and Pattern Recognition,Signal Processing,457,0.05597746202841744,1.9192180731184354
+Computer Vision and Pattern Recognition,Computer Science Applications,288,0.035276825085742286,0.5310498730939398
+Computer Vision and Pattern Recognition,Computer Graphics and Computer-Aided Design,281,0.03441940225379716,2.35517043505489
+Computer Vision and Pattern Recognition,Hardware and Architecture,217,0.026580107790298874,0.6518799173010451
+Computer Vision and Pattern Recognition,Computational Theory and Mathematics,179,0.021925526702596766,0.42828321759732635
+Computer Vision and Pattern Recognition,Software,114,0.01396374326310632,0.3629298202139611
+Hardware and Architecture,Hardware and Architecture,2147,0.8235519754507096,
+Hardware and Architecture,Computer Networks and Communications,663,0.25431530494821636,2.2977202906639453
+Hardware and Architecture,Information Systems,479,0.1837360951285002,1.0418288519990648
+Hardware and Architecture,Artificial Intelligence,299,0.11469121595703874,0.7921024767654959
+Hardware and Architecture,Computer Vision and Pattern Recognition,205,0.07863444572305332,0.5675369747998879
+Hardware and Architecture,Software,109,0.04181051016494054,1.2538049984757658
+Hardware and Architecture,Computational Theory and Mathematics,103,0.0395090141925585,0.7385070496594632
+Hardware and Architecture,Signal Processing,88,0.03375527426160337,1.3849476945142825
+Hardware and Architecture,Computer Science Applications,47,0.01802838511699271,0.23772812685125205
+Hardware and Architecture,Human-Computer Interaction,32,0.01227464518603759,0.27519834690409906
+Hardware and Architecture,Computer Graphics and Computer-Aided Design,27,0.010356731875719217,0.6168598595367026
+Human-Computer Interaction,Human-Computer Interaction,2206,0.7806086341118188,
+Human-Computer Interaction,Information Systems,765,0.27070063694267515,1.4268484361037639
+Human-Computer Interaction,Computer Vision and Pattern Recognition,589,0.2084217975937721,1.6706282611846297
+Human-Computer Interaction,Artificial Intelligence,493,0.17445152158527955,0.73453980944847
+Human-Computer Interaction,Computer Science Applications,374,0.13234253361641896,1.9418854451413408
+Human-Computer Interaction,Computer Graphics and Computer-Aided Design,211,0.07466383581033263,4.021143057000869
+Human-Computer Interaction,Computer Networks and Communications,103,0.03644727530077849,0.20563354263527084
+Human-Computer Interaction,Software,85,0.030077848549186128,0.5912354188452218
+Human-Computer Interaction,Hardware and Architecture,39,0.013800424628450107,0.21009307699717497
+Human-Computer Interaction,Computational Theory and Mathematics,22,0.00778485491861288,0.10743823576987051
+Human-Computer Interaction,Signal Processing,21,0.0074309978768577496,0.17701395015714683
+Information Systems,Information Systems,10770,0.8492351364138149,
+Information Systems,Artificial Intelligence,2816,0.22204699574199652,1.085003731391225
+Information Systems,Computer Networks and Communications,1973,0.1555748304683804,1.3734835021810583
+Information Systems,Computer Science Applications,1265,0.09974767386847501,1.4719737199765184
+Information Systems,Software,994,0.0783788046049519,2.102201975465225
+Information Systems,Computer Vision and Pattern Recognition,806,0.06355464437785838,0.4339586659135731
+Information Systems,Human-Computer Interaction,627,0.049440151395678915,1.18377960306889
+Information Systems,Hardware and Architecture,600,0.04731114966093676,1.074512556270517
+Information Systems,Computational Theory and Mathematics,220,0.017347421542343477,0.28616688643193516
+Information Systems,Computer Graphics and Computer-Aided Design,132,0.010408452925406087,0.5977491498826276
+Information Systems,Signal Processing,119,0.00938337801608579,0.23360915002478536
+Signal Processing,Signal Processing,1780,0.822550831792976,
+Signal Processing,Artificial Intelligence,504,0.23290203327171904,1.4800209865985319
+Signal Processing,Computer Vision and Pattern Recognition,502,0.23197781885397412,2.3332972539233605
+Signal Processing,Computer Networks and Communications,203,0.09380776340110905,0.9345725123461021
+Signal Processing,Information Systems,157,0.07255083179297597,0.41711859068899954
+Signal Processing,Hardware and Architecture,56,0.025878003696857672,0.5149214864082132
+Signal Processing,Computational Theory and Mathematics,50,0.02310536044362292,0.4242419726696259
+Signal Processing,Computer Graphics and Computer-Aided Design,26,0.012014787430683918,0.8358023783309136
+Signal Processing,Computer Science Applications,22,0.010166358595194085,0.15362457072506966
+Signal Processing,Software,20,0.009242144177449169,0.20775213892873073
+Signal Processing,Human-Computer Interaction,16,0.0073937153419593345,0.1665618951702441
+Software,Software,1955,0.7281191806331471,
+Software,Information Systems,1276,0.47523277467411545,2.604531029985111
+Software,Artificial Intelligence,367,0.1366852886405959,0.5454113981849693
+Software,Computer Networks and Communications,296,0.11024208566108007,0.8203372981760054
+Software,Computer Science Applications,140,0.0521415270018622,0.6242550853640995
+Software,Computer Vision and Pattern Recognition,124,0.04618249534450652,0.2507449618987118
+Software,Hardware and Architecture,112,0.041713221601489756,0.7703040902675502
+Software,Computational Theory and Mathematics,111,0.041340782122905026,0.9659850553150384
+Software,Human-Computer Interaction,85,0.03165735567970205,0.5940324816501702
+Software,Computer Graphics and Computer-Aided Design,21,0.00782122905027933,0.34842009695617954
+Software,Signal Processing,14,0.0052141527001862194,0.10016719330600292

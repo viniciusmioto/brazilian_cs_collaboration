@@ -2,7 +2,8 @@
 
 Feeds
     Global Landscape: subfield profile of Brazil and three other countries.
-    RQ1: trends, partner countries, FWCI distribution, models, former ties.
+    RQ1: trends, partner countries, FWCI distribution, former ties.
+    RQ2: partner subfields, trends.
 
 Decisions
     - Figures have the width of the paper's column or page, so text keeps its size.
@@ -12,6 +13,7 @@ Decisions
 Input
     data/interim/<collection>/country_summaries/   (extract/01)
     results/rq1/<collection>/*.csv                 (transform/02, 03 and 04)
+    results/rq2/<collection>/*.csv                 (transform/06)
 
 Output
     results/figures/<collection>/*.pdf
@@ -33,9 +35,11 @@ import matplotlib
 matplotlib.use("pdf")
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 from common.labels import SUBFIELDS
@@ -123,7 +127,7 @@ def subfield_profile(shares: pd.DataFrame, countries: dict[str, str]) -> Figure:
         axis.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=3))
     axes[0].set_ylim(0)
     percent_axis(axes[0])
-    axes[0].set_ylabel("Share of the country's papers")
+    axes[0].set_ylabel("Share of the country's publications")
     handles, names = axes[0].get_legend_handles_labels()
     figure.legend(handles, names, loc="outside lower center", ncols=4)
     return figure
@@ -134,22 +138,22 @@ def trends(years: pd.DataFrame, subfields: pd.DataFrame) -> Figure:
     x = years["publication_year"]
 
     axis = axes[0]
-    axis.set_title("(a) All papers")
+    axis.set_title("(a) All publications")
     axis.fill_between(
         x, 100 * years["share_international"], 100 * years["share_maximum"],
-        color=SHADE, linewidth=0, label="Countries partly unknown",
+        color=SHADE, linewidth=0, label="Unknown",
     )  # fmt: skip
     axis.fill_between(x, 100 * years["low"], 100 * years["high"], color=BLUE, alpha=0.18, lw=0)
-    axis.plot(x, 100 * years["share_international"], color=BLUE, label="Observed")
+    axis.plot(x, 100 * years["share_international"], color=BLUE, label="Observed rate")
     axis.plot(
         x, 100 * years["fixed_both"], color=ORANGE, linestyle="--",
-        label="Constant language and subfield mix",
+        label="Constant proportions of languages and subfields",
     )  # fmt: skip
     axis.set_ylim(10, 40)
-    axis.set_ylabel("International papers")
+    axis.set_ylabel("International publications")
 
     axis = axes[1]
-    axis.set_title("(b) By language of the paper")
+    axis.set_title("(b) By publication language")
     axis.plot(x, 100 * years["rate_english"], color=BLUE)
     axis.plot(x, 100 * years["rate_not_english"], color=ORANGE)
     axis.set_ylim(0, 40)
@@ -196,7 +200,7 @@ def partner_heatmap(partners: pd.DataFrame, by_subfield: pd.DataFrame, size: int
     axis.spines[:].set_visible(False)
     bar = figure.colorbar(image, ax=axis, shrink=0.9, pad=0.02, aspect=25)
     bar.outline.set_visible(False)
-    bar.set_label("% of the subfield's papers", fontsize=7)
+    bar.set_label("% of the subfield's publications", fontsize=7)
     return figure
 
 
@@ -219,40 +223,8 @@ def fwci_curves(distribution: pd.DataFrame) -> Figure:
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}"))
     axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}%"))
     axis.set_xlabel("FWCI")
-    axis.set_ylabel("Papers with at least this FWCI")
+    axis.set_ylabel("Publications with at least this FWCI")
     axis.legend(loc="lower left")
-    return figure
-
-
-def model_estimates(models: pd.DataFrame) -> Figure:
-    """Difference after each control, and the full model under other choices."""
-    models = models.assign(name=models["step"].where(models["sample"] == "Main", models["sample"]))
-    names = {
-        "1. No controls": "No controls",
-        "2. Year and subfield": "+ year and subfield",
-        "3. And language": "+ language",
-        "4. And team size": "+ team size (full model)",
-        "Strict definition of international": "Strict definition",
-        "Without the 1% most cited": "Without 1% most cited",
-    }
-    order = models[models["outcome"] == "citation_ratio"]["name"].tolist()
-    positions = {name: -(i + (0.7 if i > 3 else 0)) for i, name in enumerate(order)}
-    figure, axes = plt.subplots(1, 2, figsize=(COLUMN, 2.35), sharey=True)
-    panels = {
-        "top_10_points": ("(a) Top 10%", "Difference (points)", 0),
-        "citation_ratio": ("(b) Citations", "Ratio", 1),
-    }
-    for axis, (outcome, (title, unit, neutral)) in zip(axes, panels.items(), strict=True):
-        for row in models[models["outcome"] == outcome].itertuples():
-            y, color = positions[row.name], BLUE if row.sample == "Main" else SOFT_INK
-            axis.plot([row.low, row.high], [y, y], color=color, linewidth=1.3)
-            axis.plot(row.estimate, y, "o", color=color, markersize=4)
-        axis.axvline(neutral, color=SOFT_INK, linewidth=1, linestyle=(0, (4, 3)))
-        axis.set_title(title)
-        axis.set_xlabel(unit)
-        axis.grid(axis="y", visible=False)
-        axis.set_xlim(left=neutral - (0.8 if neutral == 0 else 0.12))
-    axes[0].set_yticks(list(positions.values()), [names.get(n, n) for n in positions])
     return figure
 
 
@@ -280,13 +252,65 @@ def former_ties(years: pd.DataFrame, by_country: pd.DataFrame, names: dict[str, 
     return figure
 
 
+def subfield_heatmap(partners: pd.DataFrame) -> Figure:
+    """Same reading as the heatmap of partner countries. The diagonal is not a partner."""
+    table = partners.pivot(index="subfield", columns="partner", values="share_of_papers")
+    order = sorted(table.index, key=SUBFIELDS.get)
+    table = 100 * table.loc[order, order].fillna(0)
+    values = table.to_numpy()
+    own = np.eye(len(table), dtype=bool)
+    figure, axis = plt.subplots(figsize=(COLUMN, 2.9))
+    axis.grid(False)
+    limit = values[~own].max()
+    axis.imshow(np.ma.masked_array(values, own), cmap=BLUES, aspect="auto", vmin=0, vmax=limit)
+    for (row, column), value in np.ndenumerate(values):
+        color = "white" if value > 0.5 * limit and row != column else INK
+        if row == column:
+            axis.add_patch(Rectangle((column - 0.5, row - 0.5), 1, 1, color=SHADE, linewidth=0))
+            color = SOFT_INK
+        axis.text(column, row, f"{value:.1f}", ha="center", va="center", fontsize=6, color=color)
+    names = [SUBFIELDS[name] for name in order]
+    axis.set_xticks(range(len(names)), names, rotation=45, ha="right", rotation_mode="anchor")
+    axis.set_yticks(range(len(names)), names)
+    axis.set_xlabel("Primary subfield of the authors")
+    axis.set_ylabel("Subfield of the publications")
+    axis.spines[:].set_visible(False)
+    return figure
+
+
+def subfield_trends(years: pd.DataFrame, subfields: pd.DataFrame) -> Figure:
+    """One panel for all papers and one for each of the five largest subfields."""
+    largest = subfields.groupby("subfield")["papers"].sum().nlargest(5).index
+    panels = [("All", years.rename(columns={"rate_same_mix": "rate_same_authors"}))]
+    panels += [(SUBFIELDS[name], subfields[subfields["subfield"] == name]) for name in largest]
+    figure, axes = plt.subplots(1, 6, figsize=(PAGE, 1.75), sharey=True)
+    for axis, (name, data) in zip(axes, panels, strict=True):
+        data = data.sort_values("publication_year")
+        x = data["publication_year"]
+        axis.fill_between(x, 100 * data["low"], 100 * data["high"], color=BLUE, alpha=0.18, lw=0)
+        axis.plot(x, 100 * data["rate"], color=BLUE, label="Observed rate")
+        axis.plot(
+            x, 100 * data["rate_same_authors"], color=ORANGE, linestyle="--",
+            label="Constant number of classified authors (and subfields, in the first panel)",
+        )  # fmt: skip
+        axis.set_title(name)
+        year_axis(axis)
+        axis.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=3))
+    axes[0].set_ylim(30, 70)
+    percent_axis(axes[0])
+    axes[0].set_ylabel("Multi-subfield publications")
+    handles, names = axes[0].get_legend_handles_labels()
+    figure.legend(handles, names, loc="outside lower center", ncols=2)
+    return figure
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--copy-to", type=Path, help="also copy the figures to this folder")
     arguments = parser.parse_args()
 
     settings, choices = load_settings(), load_analysis_choices()
-    rq1 = settings.results_dir("rq1")
+    rq1, rq2 = settings.results_dir("rq1"), settings.results_dir("rq2")
     summaries = settings.interim_dir / "country_summaries"
     names = pd.read_parquet(summaries / "country_totals.parquet").set_index("country_code")[
         "country"
@@ -308,11 +332,15 @@ def main() -> int:
             read("partners"), read("partners_by_subfield"), choices["partners_shown"]
         ),
         "fwci_distribution": fwci_curves(read("fwci_distribution")),
-        "citation_models": model_estimates(read("citation_models")),
         "former_ties": former_ties(
             read("former_ties_by_year"),
             read("former_ties_by_country").head(choices["partners_shown"]),
             names.to_dict(),
+        ),
+        "subfield_heatmap": subfield_heatmap(pd.read_csv(rq2 / "partner_subfields.csv")),
+        "subfield_trends": subfield_trends(
+            pd.read_csv(rq2 / "rates_by_year.csv"),
+            pd.read_csv(rq2 / "rates_by_subfield_year.csv"),
         ),
     }
     folder = ROOT / "results" / "figures" / settings.collection_id

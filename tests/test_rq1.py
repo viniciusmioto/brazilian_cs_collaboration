@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from common.citations import fit, team_size_label
 from common.statistics import (
     bootstrap_interval,
     probability_higher,
@@ -80,7 +81,7 @@ def test_fixed_mix_removes_a_change_caused_only_by_the_mix():
 
 def papers(*rows):
     table = pd.DataFrame(rows, columns=["publication_id", "collaboration", "countries"])
-    return table.assign(subfield="Software", publication_year=2020)
+    return table.assign(subfield="Software", publication_year=2020, language="en")
 
 
 SAMPLE = papers(
@@ -131,7 +132,7 @@ def test_strict_definition_needs_an_author_who_is_only_abroad():
     [(1, "1"), (3, "3"), (4, "4-5"), (5, "4-5"), (10, "6-10"), (11, "11+"), (2883, "11+")],
 )
 def test_team_size_groups(authors, label):
-    assert citations.team_size_label(authors, [1, 2, 3, 5, 10]) == label
+    assert team_size_label(authors, [1, 2, 3, 5, 10]) == label
 
 
 def test_distribution_keeps_papers_without_citations():
@@ -151,15 +152,15 @@ def test_controls_remove_a_difference_caused_only_by_team_size():
     international = generator.random(20_000) < np.where(large, 0.8, 0.2)
     data = pd.DataFrame(
         {
-            "is_international": international.astype(int),
+            "in_first_group": international.astype(int),
             "team_size": np.where(large, "11+", "2"),
             "citations": generator.poisson(np.where(large, 6, 2)),
             "top_10": (generator.random(20_000) < np.where(large, 0.3, 0.1)).astype(int),
             "venue_group": np.arange(20_000).astype(str),
         }
     )
-    plain = {r["outcome"]: r for r in citations.fit(("t", "1", "", data))}
-    adjusted = {r["outcome"]: r for r in citations.fit(("t", "2", " + C(team_size)", data))}
+    plain = {r["outcome"]: r for r in fit(("t", "1", "", data))}
+    adjusted = {r["outcome"]: r for r in fit(("t", "2", " + C(team_size)", data))}
     assert plain["citation_ratio"]["low"] > 1.5 and plain["top_10_points"]["low"] > 5
     assert adjusted["citation_ratio"]["estimate"] == pytest.approx(1, abs=0.05)
     assert adjusted["top_10_points"]["estimate"] == pytest.approx(0, abs=1.5)

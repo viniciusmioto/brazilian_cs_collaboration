@@ -1,0 +1,61 @@
+rule,subfield,papers,classified,rate
+Main,Artificial Intelligence,19290,13645,0.45562477097838033
+Main,Computational Theory and Mathematics,4666,3606,0.29728230726566834
+Main,Computer Graphics and Computer-Aided Design,1838,1221,0.6003276003276004
+Main,Computer Networks and Communications,8671,7261,0.4597162925216912
+Main,Computer Science Applications,6604,4504,0.5059946714031972
+Main,Computer Vision and Pattern Recognition,10657,8164,0.46178343949044587
+Main,Hardware and Architecture,3164,2607,0.48983505945531264
+Main,Human-Computer Interaction,4190,2826,0.5728945506015569
+Main,Information Systems,19459,12682,0.49440151395678916
+Main,Signal Processing,2645,2164,0.4450092421441775
+Main,Software,3565,2685,0.5631284916201117
+Main,Total,84749,61365,0.4733968874765746
+At least two other publications,Artificial Intelligence,19290,11892,0.42145980491086443
+At least two other publications,Computational Theory and Mathematics,4666,3192,0.2800751879699248
+At least two other publications,Computer Graphics and Computer-Aided Design,1838,1044,0.5900383141762452
+At least two other publications,Computer Networks and Communications,8671,6674,0.42792927779442613
+At least two other publications,Computer Science Applications,6604,3804,0.47712933753943215
+At least two other publications,Computer Vision and Pattern Recognition,10657,7103,0.428973673095875
+At least two other publications,Hardware and Architecture,3164,2359,0.45103857566765576
+At least two other publications,Human-Computer Interaction,4190,2338,0.5530367835757057
+At least two other publications,Information Systems,19459,10683,0.4759898904802022
+At least two other publications,Signal Processing,2645,1964,0.39969450101832993
+At least two other publications,Software,3565,2426,0.5366859027205276
+At least two other publications,Total,84749,53479,0.4444548327380841
+All authors classified,Artificial Intelligence,19290,7184,0.40103006681514475
+All authors classified,Computational Theory and Mathematics,4666,2406,0.23898586866167915
+All authors classified,Computer Graphics and Computer-Aided Design,1838,579,0.5958549222797928
+All authors classified,Computer Networks and Communications,8671,3932,0.40996948118006105
+All authors classified,Computer Science Applications,6604,2224,0.4455935251798561
+All authors classified,Computer Vision and Pattern Recognition,10657,3693,0.405090712158137
+All authors classified,Hardware and Architecture,3164,1469,0.42954390742001364
+All authors classified,Human-Computer Interaction,4190,1264,0.5332278481012658
+All authors classified,Information Systems,19459,6546,0.44882370913534986
+All authors classified,Signal Processing,2645,1227,0.38386308068459657
+All authors classified,Software,3565,1397,0.5511811023622047
+All authors classified,Total,84749,31921,0.4192851101155979
+Ties solved by the most recent year,Artificial Intelligence,19290,14201,0.48834589113442717
+Ties solved by the most recent year,Computational Theory and Mathematics,4666,3734,0.3342260310658811
+Ties solved by the most recent year,Computer Graphics and Computer-Aided Design,1838,1296,0.6466049382716049
+Ties solved by the most recent year,Computer Networks and Communications,8671,7445,0.49509738079247817
+Ties solved by the most recent year,Computer Science Applications,6604,4749,0.5390608549168246
+Ties solved by the most recent year,Computer Vision and Pattern Recognition,10657,8451,0.5011241273222103
+Ties solved by the most recent year,Hardware and Architecture,3164,2718,0.5253863134657837
+Ties solved by the most recent year,Human-Computer Interaction,4190,2994,0.6088844355377422
+Ties solved by the most recent year,Information Systems,19459,13226,0.5281264176621806
+Ties solved by the most recent year,Signal Processing,2645,2225,0.47460674157303373
+Ties solved by the most recent year,Software,3565,2779,0.5969773299748111
+Ties solved by the most recent year,Total,84749,63818,0.5085242408098029
+AI and Vision as one subfield,Artificial Intelligence,19290,13645,0.373616709417369
+AI and Vision as one subfield,Computational Theory and Mathematics,4666,3606,0.2911813643926789
+AI and Vision as one subfield,Computer Graphics and Computer-Aided Design,1838,1221,0.5757575757575758
+AI and Vision as one subfield,Computer Networks and Communications,8671,7261,0.45558463021622364
+AI and Vision as one subfield,Computer Science Applications,6604,4504,0.5006660746003553
+AI and Vision as one subfield,Computer Vision and Pattern Recognition,10657,8164,0.31589906908378246
+AI and Vision as one subfield,Hardware and Architecture,3164,2607,0.48177982355197546
+AI and Vision as one subfield,Human-Computer Interaction,4190,2826,0.556970983722576
+AI and Vision as one subfield,Information Systems,19459,12682,0.48832991641696893
+AI and Vision as one subfield,Signal Processing,2645,2164,0.42051756007393715
+AI and Vision as one subfield,Software,3565,2685,0.5594040968342644
+AI and Vision as one subfield,Total,84749,61365,0.4306689480974497

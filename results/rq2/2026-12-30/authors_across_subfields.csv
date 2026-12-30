@@ -1,0 +1,13 @@
+primary_subfield,authors,crossing,share_crossing,median_publications,share_outside,second,share_second,third,share_third
+Artificial Intelligence,4846,3053,0.6300041271151465,5.0,0.21384037623348642,Information Systems,0.29962855963681384,Computer Vision and Pattern Recognition,0.2486586875773834
+Computational Theory and Mathematics,1081,550,0.5087881591119334,5.0,0.15450311222231844,Artificial Intelligence,0.30527289546716,Information Systems,0.11008325624421832
+Computer Graphics and Computer-Aided Design,358,269,0.7513966480446927,5.0,0.2733134453771026,Computer Vision and Pattern Recognition,0.34916201117318435,Artificial Intelligence,0.329608938547486
+Computer Networks and Communications,2364,1537,0.6501692047377327,5.0,0.21503937497977416,Information Systems,0.36252115059221657,Artificial Intelligence,0.2652284263959391
+Computer Science Applications,1520,949,0.6243421052631579,5.0,0.21133153886314301,Information Systems,0.3828947368421053,Artificial Intelligence,0.25
+Computer Vision and Pattern Recognition,3239,1920,0.5927755480086446,5.0,0.19973128373934868,Artificial Intelligence,0.33868477925285584,Information Systems,0.15529484408768138
+Hardware and Architecture,792,508,0.6414141414141414,5.0,0.22476252166365543,Computer Networks and Communications,0.32954545454545453,Information Systems,0.29419191919191917
+Human-Computer Interaction,903,610,0.6755260243632336,4.0,0.2393590450700706,Information Systems,0.2857142857142857,Computer Vision and Pattern Recognition,0.24363233665559247
+Information Systems,4290,2832,0.6601398601398601,5.0,0.2252975928419694,Artificial Intelligence,0.29836829836829837,Computer Science Applications,0.1839160839160839
+Signal Processing,654,382,0.5840978593272171,5.0,0.19243459498099513,Computer Vision and Pattern Recognition,0.3149847094801223,Artificial Intelligence,0.24770642201834864
+Software,739,508,0.6874154262516915,5.0,0.24282954834109724,Information Systems,0.4330175913396482,Artificial Intelligence,0.19215155615696888
+Total,20786,13118,0.6310978543250264,5.0,0.213779671896002,,,,

@@ -20,7 +20,8 @@ It uses a new dataset and new code.
 config/study.yaml        every choice that defines the study population
 config/cleaning.yaml     every criterion that removes a record
 config/analysis.yaml     choices shared by the analyses
-src/common/              shared code: settings, OpenAlex client, storage, checks, statistics
+src/common/              shared code: settings, OpenAlex client, storage, checks, statistics,
+                         citation models, subfield classes
 src/extract/             1. collect data from OpenAlex
 src/transform/           2. build tables and analyses (in progress)
 src/load/                3. produce the paper's tables and figures (in progress)
@@ -42,8 +43,11 @@ results/                 tables and figures for the paper
 | `transform/02_international_collaboration.py` | Rates, partner countries and trends | RQ1 |
 | `transform/03_citation_comparison.py` | Citations of international and domestic papers, with models | RQ1 |
 | `transform/04_former_ties.py` | International papers with an author abroad who was in Brazil before | RQ1 |
-| `load/01_make_paper_tables.py` | LaTeX tables of the paper | Study Design, Global Landscape, RQ1 |
-| `load/02_make_paper_figures.py` | Figures of the paper | Global Landscape, RQ1 |
+| `transform/05_author_subfields.py` | Primary subfield of each author, from their other papers | RQ2, RQ3 |
+| `transform/06_subfield_collaboration.py` | Multi-subfield rates, partner subfields, trends, team size | RQ2 |
+| `transform/07_subfield_citations.py` | Citations of multi and single-subfield papers, with models | RQ2 |
+| `load/01_make_paper_tables.py` | LaTeX tables of the paper | Study Design, Global Landscape, RQ1, RQ2 |
+| `load/02_make_paper_figures.py` | Figures of the paper | Global Landscape, RQ1, RQ2 |
 
 Each script starts with a description of its population, decisions, outputs and use.
 
@@ -62,6 +66,9 @@ uv run python src/transform/01_clean_publications.py
 uv run python src/transform/02_international_collaboration.py
 uv run python src/transform/03_citation_comparison.py
 uv run python src/transform/04_former_ties.py
+uv run python src/transform/05_author_subfields.py
+uv run python src/transform/06_subfield_collaboration.py
+uv run python src/transform/07_subfield_citations.py
 uv run python src/load/01_make_paper_tables.py
 uv run python src/load/02_make_paper_figures.py
 ```

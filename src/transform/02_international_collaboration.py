@@ -59,6 +59,14 @@ def rates(papers: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     table["share_domestic"] = table["domestic"] / table["papers"]
     table["share_unknown"] = table["domestic_or_unknown"] / table["papers"]
     table["share_maximum"] = table["share_international"] + table["share_unknown"]
+    # Papers in English are more international, so the language of a group matters.
+    language = papers.assign(
+        is_international=papers["collaboration"].eq("international"),
+        in_english=papers["language"].eq("en"),
+    )
+    table["share_english"] = language.groupby(by)["in_english"].mean()
+    english = language[language["in_english"]]
+    table["share_international_in_english"] = english.groupby(by)["is_international"].mean()
     return table.reset_index()
 
 
@@ -117,7 +125,6 @@ def yearly_rates(papers: pd.DataFrame) -> pd.DataFrame:
     by_language = data.groupby(["publication_year", "in_english"])["is_international"].mean()
     table["rate_english"] = by_language.xs(True, level="in_english")
     table["rate_not_english"] = by_language.xs(False, level="in_english")
-    table["share_english"] = data.groupby("publication_year")["in_english"].mean()
     return table.reset_index()
 
 
@@ -204,6 +211,31 @@ def main() -> int:
         f"{first.map(lambda c: home in c).mean():.1%}",
     )
     result.note("Partner countries", tables["partners"]["country"].nunique())
+
+    # Papers without a DOI are kept. Would requiring one change the results?
+    without = papers["doi"].isna()
+    result.note("Papers without a DOI", f"{without.sum():,} ({without.mean():.1%})")
+    portuguese = papers.loc[without, "language"].eq("pt").mean()
+    result.note("Papers without a DOI that are in Portuguese", f"{portuguese:.1%}")
+    for group in ("publication_year", "subfield"):
+        shares = without.groupby(papers[group]).mean().sort_values()
+        result.note(
+            f"Share without a DOI, lowest and highest {group.replace('_', ' ')}",
+            f"{shares.index[0]}: {shares.iloc[0]:.1%}; {shares.index[-1]}: {shares.iloc[-1]:.1%}",
+        )
+    result.note(
+        "International papers, only among those with a DOI", f"{international[~without].mean():.1%}"
+    )
+
+    # "Domestic" is not the same as national collaboration.
+    places = pd.read_parquet(settings.processed_dir / "affiliations.parquet")
+    institutions = places.groupby("publication_id")["institution_id"].nunique()
+    domestic = papers[papers["collaboration"] == "domestic"].set_index("publication_id")
+    several = institutions.reindex(domestic.index).fillna(0) > 1
+    result.note(
+        "Domestic papers with a single author", f"{(domestic['authors_count'] == 1).mean():.1%}"
+    )
+    result.note("Domestic papers with two or more institutions", f"{several.mean():.1%}")
 
     percent = [
         c for c in tables["rates_by_subfield"] if c.startswith("share") or c in ("low", "high")

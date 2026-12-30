@@ -20,3 +20,16 @@ profile_countries: [BR, CN, US, IN]
 # Former ties: years searched for an earlier Brazilian affiliation. With the same
 # number of years for every paper, the years of the study can be compared.
 former_ties_look_back: 5
+
+# Authors with fewer publications have little chance to appear in a second
+# subfield, so they stay out of the table that measures it.
+author_minimum_publications: 3
+
+# Publications with many classified authors have more chances to join two
+# subfields. Rates are also compared with the same number of classified authors;
+# this value means "this many or more".
+classified_authors_limit: 8
+
+# Team sizes. Above this limit, a few huge author lists control the mean.
+team_mean_limit: 100
+large_team: 6
